@@ -1,265 +1,210 @@
 (() => {
   const AUTH_KEY = "zb_admin_auth";
   const DATA_KEY = "zb_admin_products";
-  const CAT_KEY = "zb_admin_categories";
   const ADMIN_USER = "admin";
   const ADMIN_PASS = "zonablue";
+  const DEFAULT_IMG = "assets/products/canva/p6-1.jpg";
+  const DEFAULT_POS = "center 38%";
 
-  // Elementos del DOM
-  const authScreen = document.getElementById("adminAuth");
-  const panel = document.getElementById("adminPanel");
-  const loginForm = document.getElementById("adminLoginForm");
-  const adminError = document.getElementById("adminError");
-  const statsEl = document.getElementById("adminStats");
-  const adminSection = document.getElementById("adminSection");
-  const adminList = document.getElementById("adminList");
-  const productModal = document.getElementById("productModal");
-  const productForm = document.getElementById("productForm");
-  const modalTitle = document.getElementById("modalTitle");
-  const formId = document.getElementById("formId");
-  const formName = document.getElementById("formName");
-  const formCategory = document.getElementById("formCategory");
-  const formPrice = document.getElementById("formPrice");
-  const formOldPrice = document.getElementById("formOldPrice");
-  const formTag = document.getElementById("formTag");
-  const formColors = document.getElementById("formColors");
-  const formSizes = document.getElementById("formSizes");
-  const formDesc = document.getElementById("formDesc");
-  const formDetails = document.getElementById("formDetails");
-  const formPromo = document.getElementById("formPromo");
-  const formImage = document.getElementById("formImage");
-  const formImagePos = document.getElementById("formImagePos");
-  const modalClose = productModal.querySelector("[data-modal-close]");
-  const modalBackdrop = productModal.querySelector("[data-modal-close]"); // uso mismo elemento
+  const $ = (id) => document.getElementById(id);
+  const authScreen = $("adminAuth");
+  const panel = $("adminPanel");
+  const passInput = $("adminPass");
+  const listEl = $("adminList");
+  const modal = $("productModal");
+  const form = $("productForm");
 
-  // --- Auth ---
-  const isAuthed = () => localStorage.getItem(AUTH_KEY) === "1";
-  const doLogin = (user, pass) => user === ADMIN_USER && pass === ADMIN_PASS;
-  const doLogout = () => {
-    localStorage.removeItem(AUTH_KEY);
-    panel.hidden = true;
-    authScreen.hidden = false;
-    closeModal();
-    resetForm();
+  // --- Datos ---
+  const getProducts = () => {
+    try {
+      const raw = localStorage.getItem(DATA_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return window.ZB_PRODUCTS || [];
   };
+  const saveProducts = (list) => localStorage.setItem(DATA_KEY, JSON.stringify(list));
+
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+    );
+  /* Pesos sin decimales: acepta "90000", "90.000" o "$90.000" */
+  const num = (v) => {
+    const digits = String(v).replace(/\D/g, "");
+    return digits ? Number(digits) : null;
+  };
+  const money = (n) => "$" + Number(n).toLocaleString("es-CO");
+  const splitList = (v) => v.split(",").map((s) => s.trim()).filter(Boolean);
+  const slugify = (s) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "producto";
+  const uniqueId = (name) => {
+    const ids = new Set(getProducts().map((p) => p.id));
+    const base = slugify(name);
+    let id = base;
+    for (let n = 2; ids.has(id); n++) id = `${base}-${n}`;
+    return id;
+  };
+  /* El panel vive en /admin, las rutas del catalogo son relativas a la raiz */
+  const imgSrc = (src) => (/^(https?:|data:|\/)/.test(src) ? src : "/" + src);
 
   // --- Modal ---
-  function openModal( product = null ) {
-    productModal.hidden = false;
-    productModal.style.display = "block";
-    modalBackdrop.hidden = false;
+  function openModal(p) {
+    const cats = [
+      ...new Set([...(window.ZB_PRODUCTS || []), ...getProducts()].map((x) => x.category)),
+    ].filter(Boolean);
+    $("formCategory").innerHTML =
+      '<option value="">-- Selecciona categoría --</option>' +
+      cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+    const d = p || {};
+    $("modalTitle").textContent = p ? `Editando: ${p.name}` : "Nuevo producto";
+    $("formId").value = d.id || "";
+    $("formName").value = d.name || "";
+    $("formCategory").value = d.category || "";
+    $("formPrice").value = d.price == null ? "" : d.price;
+    $("formOldPrice").value = d.oldPrice == null ? "" : d.oldPrice;
+    $("formTag").value = d.tag || "";
+    $("formColors").value = (d.colors || []).join(", ");
+    $("formSizes").value = (d.sizes || []).join(", ");
+    $("formDesc").value = d.description || "";
+    $("formDetails").value = (d.details || []).join(", ");
+    $("formPromo").checked = !!d.promo;
+    $("formImage").value = (d.images && d.images[0]) || "";
+    $("formImagePos").value = d.imagePos || DEFAULT_POS;
+
+    modal.hidden = false;
+    modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
-
-    if ( product ) {
-      // Modo editar
-      modalTitle.textContent = `Editando: ${product.name}`;
-      formId.value = product.id || "";
-      formName.value = product.name || "";
-      formCategory.value = product.category || "";
-      formPrice.value = product.price == null ? "" : String(product.price);
-      formOldPrice.value = product.oldPrice == null ? "" : String(product.oldPrice);
-      formTag.value = product.tag || "";
-      formColors.value = (product.colors || []).join(", ");
-      formSizes.value = (product.sizes || []).join(", ");
-      formDesc.value = product.description || "";
-      formDetails.value = (product.details || []).join(", ");
-      formPromo.checked = !!product.promo;
-      formImage.value = (product.images && product.images[0]) || "";
-      formImagePos.value = product.imagePos || "center 38%";
-    } else {
-      // Modo nuevo
-      modalTitle.textContent = "Nuevo producto";
-      formId.value = "";
-      formName.value = "";
-      formCategory.value = "";
-      formPrice.value = "";
-      formOldPrice.value = "";
-      formTag.value = "";
-      formColors.value = "";
-      formSizes.value = "";
-      formDesc.value = "";
-      formDetails.value = "";
-      formPromo.checked = false;
-      formImage.value = "";
-      formImagePos.value = "center 38%";
-    }
-
-    // Llenar categorías en el select
-    const allCats = getAllCategories();
-    formCategory.innerHTML = allCats.map(c => `<option value="${c}">${c}</option>`).join("");
-
-    productModal.style.display = "block";
-    modalBackdrop.hidden = false;
+    $("formName").focus();
   }
 
   function closeModal() {
-    productModal.hidden = true;
-    productModal.style.display = "none";
-    modalBackdrop.hidden = true;
+    modal.classList.remove("is-open");
+    modal.hidden = true;
     document.body.style.overflow = "";
-    resetForm();
   }
 
-  function resetForm() {
-    formId.value = "";
-    productForm.reset();
-    formImagePos.value = "center 38%";
-    // ReLlenar categorías vacías
-    const catEl = document.getElementById("formCategory");
-    if (catEl) {
-      const allCats = getAllCategories();
-      catEl.innerHTML = allCats.map(c => `<option value="${c}"></option>`).join("");
-    }
-  }
-
-  // --- Helper: obtener categorías (de products + storage) ---
-  function getAllCategories() {
-    const storedCats = JSON.parse(localStorage.getItem(CAT_KEY) || "[]");
-    const productCats = [...new Set(getProducts().map((p) => p.category).filter(Boolean))];
-    return [...new Set([...storedCats, ...productCats])];
-  }
-
-  // --- Producto from form ---
-  function productFromForm() {
-    const id = formId.value || slugify(formName.value);
-    const colors = formColors.value.split(",").map(s => s.trim()).filter(Boolean) || ["Unico"];
-    const sizes = formSizes.value.split(","").map(s => s.trim()).filter(Boolean) || ["U"];
-    const details = formDetails.value.split(","").map(s => s.trim()).filter(Boolean) || ["Novedad"];
-    const images = formImage.value ? [formImage.value] : ["assets/products/canva/p6-1.jpg"];
+  function productFromForm(prev) {
+    const colors = splitList($("formColors").value);
+    const sizes = splitList($("formSizes").value);
+    const name = $("formName").value.trim();
+    /* Conserva las fotos extra de la galeria al editar */
+    const extraImages = ((prev && prev.images) || []).slice(1);
     return {
-      id,
-      name: formName.value.trim(),
-      category: formCategory.value.trim(),
-      price: formPrice.value !== "" ? Number(formPrice.value) : null,
-      oldPrice: formOldPrice.value !== "" ? Number(formOldPrice.value) : null,
-      promo: formPromo.checked,
-      tag: formTag.value.trim() || null,
-      colors: colors.length ? colors : ["Unico"],
-      sizes: sizes.length ? sizes : ["U"],
-      description: formDesc.value.trim(),
-      details: details.length ? details : ["Novedad"],
-      images: images.length ? images : ["assets/products/canva/p6-1.jpg"],
-      imagePos: formImagePos.value || "center 38%",
+      ...prev,
+      id: prev ? prev.id : uniqueId(name),
+      name,
+      category: $("formCategory").value,
+      price: num($("formPrice").value),
+      oldPrice: num($("formOldPrice").value),
+      promo: $("formPromo").checked,
+      tag: $("formTag").value.trim() || null,
+      colors: colors.length ? colors : ["Único"],
+      sizes: sizes.length ? sizes : ["Única"],
+      description: $("formDesc").value.trim(),
+      details: splitList($("formDetails").value),
+      images: [$("formImage").value.trim() || DEFAULT_IMG, ...extraImages],
+      imagePos: $("formImagePos").value || DEFAULT_POS,
     };
   }
 
-  // --- renderList ---
-  function renderList() {
+  // --- Render ---
+  function render() {
     const list = getProducts();
-    if (!list.length) {
-      adminList.innerHTML = '<p class="admin-empty">No hay productos todavia.</p>';
-      return;
-    }
-    adminList.innerHTML = list
-      .map((p) => {
-        const promo = p.promo ? `<span class="admin-badge">PROMO</span>` : "";
-        const cat = p.category || "";
-        const old = p.oldPrice ? `<span class="admin-old">Antes: $${p.oldPrice}</span>` : "";
-        const img = p.images && p.images[0] ? p.images[0] : "";
-        return `
-          <div class="admin-card" data-id="${p.id}">
-            <button type="button" class="btn btn--small admin-card-edit" data-action="edit" data-id="${p.id}">Editar</button>
+    const stat = (n, label) =>
+      `<div class="admin-stat"><span class="admin-stat-num">${n}</span><span class="admin-stat-label">${label}</span></div>`;
+    $("adminStats").innerHTML =
+      stat(list.length, "Productos") +
+      stat(list.filter((p) => p.promo).length, "En promoción") +
+      stat(new Set(list.map((p) => p.category).filter(Boolean)).size, "Categorías");
+
+    listEl.innerHTML = list.length
+      ? list
+          .map(
+            (p) => `
+          <div class="admin-card">
+            <button type="button" class="btn btn--small admin-card-del" data-action="del" data-id="${esc(p.id)}">Borrar</button>
+            <button type="button" class="btn btn--small admin-card-edit" data-action="edit" data-id="${esc(p.id)}">Editar</button>
             <div class="admin-card-media">
-              <img src="${img}" alt="${p.name}" loading="lazy" />
-              ${promo}
+              <img src="${esc(imgSrc((p.images && p.images[0]) || DEFAULT_IMG))}" alt="${esc(p.name)}" loading="lazy" />
             </div>
             <div class="admin-card-body">
-              <strong>${p.name}</strong>
-              <span>${cat} · ${p.price == null ? "Precio por WhatsApp" : "$" + p.price} ${promo}</span>
-              ${old}
+              <strong>${esc(p.name)}</strong>
+              <span>${esc(p.category)} · ${p.price == null ? "Precio por WhatsApp" : money(p.price)} ${p.promo ? '<span class="admin-badge">PROMO</span>' : ""}</span>
+              ${p.oldPrice ? `<span class="admin-old">Antes: ${money(p.oldPrice)}</span>` : ""}
             </div>
-          </div>`;
-      })
-      .join("");
+          </div>`
+          )
+          .join("")
+      : '<p class="admin-empty">No hay productos todavía.</p>';
   }
 
-  // --- Stats ---
-  function renderStats() {
-    const list = getProducts();
-    const promos = list.filter((p) => p.promo).length;
-    const cats = new Set(list.map((p) => p.category).filter(Boolean));
-    statsEl.innerHTML = `
-      <div class="admin-stat"><span class="admin-stat-num">${list.length}</span><span class="admin-stat-label">Productos</span></div>
-      <div class="admin-stat"><span class="admin-stat-num">${promos}</span><span class="admin-stat-label">En promocion</span></div>
-      <div class="admin-stat"><span class="admin-stat-num">${cats.size}</span><span class="admin-stat-label">Categorias</span></div>`;
-  }
-
-  // --- Refresh ---
-  function refreshAll() {
-    renderStats();
-    renderList();
-    // Actualizar select en modal si está abierto
-    if (!productModal.hidden) {
-      const allCats = getAllCategories();
-      formCategory.innerHTML = allCats.map(c => `<option value="${c}"></option>`).join("");
-    }
-  }
-
-  // --- Boot ---
   function showPanel() {
     authScreen.hidden = true;
     panel.hidden = false;
-    refreshAll();
+    render();
   }
 
-  function showAuth() {
-    panel.hidden = true;
-    authScreen.hidden = false;
+  // --- Eventos ---
+  $("adminLoginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ok = $("adminUser").value.trim() === ADMIN_USER && passInput.value === ADMIN_PASS;
+    $("adminError").hidden = ok;
+    if (!ok) return;
+    localStorage.setItem(AUTH_KEY, "1");
+    showPanel();
+  });
+
+  document.querySelector(".toggle-password").addEventListener("click", (e) => {
+    const show = passInput.type === "password";
+    passInput.type = show ? "text" : "password";
+    e.currentTarget.setAttribute("aria-label", show ? "Ocultar contraseña" : "Ver contraseña");
+  });
+
+  $("adminLogout").addEventListener("click", () => {
+    localStorage.removeItem(AUTH_KEY);
+    location.reload();
+  });
+
+  $("adminNew").addEventListener("click", () => openModal(null));
+
+  listEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const list = getProducts();
+    const p = list.find((x) => x.id === btn.dataset.id);
+    if (!p) return;
+    if (btn.dataset.action === "edit") openModal(p);
+    else if (confirm(`¿Borrar "${p.name}"?`)) {
+      saveProducts(list.filter((x) => x.id !== p.id));
+      render();
+    }
+  });
+
+  modal.querySelectorAll("[data-modal-close]").forEach((el) => el.addEventListener("click", closeModal));
+  $("formCancel").addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const list = [...getProducts()];
+    const idx = list.findIndex((x) => x.id === $("formId").value);
+    const product = productFromForm(list[idx]);
+    if (!product.name) return;
+    if (idx >= 0) list[idx] = product;
+    else list.push(product);
+    saveProducts(list);
+    render();
     closeModal();
-  }
+  });
 
-  function boot() {
-    if (isAuthed()) showPanel();
-    else showAuth();
-
-    // Eventos
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const user = document.getElementById("adminUser").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      if (!doLogin(user, pass)) {
-        adminError.hidden = false;
-        return;
-      }
-      localStorage.setItem(AUTH_KEY, "1");
-      showPanel();
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      doLogout();
-      location.reload();
-    });
-
-    modalClose.addEventListener("click", closeModal);
-    productModal.addEventListener("click", (e) => {
-      if (e.target === productModal) closeModal();
-    });
-
-    // Form submit
-    productForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const product = productFromForm();
-      if (!product.name) return;
-      const list = getProducts();
-      const idx = list.findIndex((x) => x.id === product.id);
-      if (idx >= 0) list[idx] = product;
-      else list.push(product);
-      saveProducts(list);
-      refreshAll();
-      closeModal();
-    });
-
-    // Inicial
-    if (isAuthed()) showPanel();
-    else showAuth();
-
-    // Cargar categorías iniciales
-    const allCats = getAllCategories();
-    const catEl = document.getElementById("formCategory");
-    if (catEl) catEl.innerHTML = allCats.map(c => `<option value="${c}"></option>`).join("");
-    const catEl2 = document.getElementById("adminCategories");
-    if (catEl2) catEl2.innerHTML = allCats.map(c => `<option value="${c}"></option>`).join("");
-  }
-
-  document.addEventListener("DOMContentLoaded", boot);
+  if (localStorage.getItem(AUTH_KEY) === "1") showPanel();
 })();
