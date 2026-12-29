@@ -2,137 +2,70 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Zona Blue — panel de administracion." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#050508" />
-    <title>Zona Blue | Admin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/styles.css?v=20261229" />
-    <link rel="icon" href="/assets/logo-zb-mark.png" type="image/png" />
+    <title>Zona Blue | Editor de catálogo</title>
+    <link rel="stylesheet" href="../css/admin.css?v=20261229b" />
+    <link rel="icon" href="../assets/favicon.png" type="image/png" />
   </head>
   <body>
-    <div class="admin-screen" id="adminRoot">
-      <!-- Pantalla de login -->
-      <section class="admin-auth" id="adminAuth">
-        <p class="admin-kicker">ZONA BLUE · PANEL</p>
-        <h1 class="admin-title">Admin</h1>
-        <form id="adminLoginForm" class="admin-form">
-          <label class="admin-field">
-            <span>Usuario</span>
-            <input id="adminUser" type="text" autocomplete="username" required />
-          </label>
-          <label class="admin-field">
-            <span>Clave</span>
-            <div class="password-input">
-              <input id="adminPass" type="password" autocomplete="current-password" required />
-              <button type="button" class="toggle-password" aria-label="Ver contraseña">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </label>
-          <button class="btn admin-submit" type="submit">Entrar</button>
-          <p class="admin-error" id="adminError" hidden>Usuario o clave invalidos.</p>
-        </form>
-      </section>
+    <main class="wrap">
+      <header class="head">
+        <div>
+          <h1>Editor de catálogo</h1>
+          <p id="stats"></p>
+        </div>
+        <a class="btn" href="../">Ver la tienda</a>
+      </header>
 
-      <!-- Panel principal (oculto hasta login) -->
-      <section class="admin-panel" id="adminPanel" hidden>
-        <header class="admin-head">
-          <h1 class="admin-title">Panel Zona Blue</h1>
-          <button type="button" class="btn btn--ghost" id="adminLogout">Salir</button>
-        </header>
-
-        <div class="admin-stats" id="adminStats"></div>
-
-        <!-- Lista de productos tipo grid automático -->
-        <section class="admin-section" id="adminSection">
-          <h2 class="admin-section-title">Productos</h2>
-          <button type="button" class="btn admin-submit admin-new" id="adminNew">Nuevo producto</button>
-          <div class="admin-list" id="adminList">
-            <!-- Las cards se renderizan acá -->
-          </div>
-        </section>
-
-        <!-- Modal para crear/editar producto (sobresale sobre el panel) -->
-        <div id="productModal" class="modal admin-modal" hidden>
-          <div class="modal__backdrop" data-modal-close></div>
-          <div class="modal__content">
-            <button type="button" class="modal__close" data-modal-close aria-label="Cerrar">×</button>
-            <h2 class="modal__title" id="modalTitle">Nuevo producto</h2>
-            <form id="productForm" class="product-form">
-              <input type="hidden" id="formId" />
-              <div class="form-grid">
-                <div class="form-group">
-                  <label>Nombre</label>
-                  <input id="formName" type="text" required />
-                </div>
-                <div class="form-group">
-                  <label>Categoría</label>
-                  <select id="formCategory" required>
-                    <option value="">-- Selecciona categoría --</option>
-                  </select>
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label>Precio</label>
-                    <input id="formPrice" type="text" inputmode="decimal" />
-                  </div>
-                  <div class="form-group">
-                    <label>Precio anterior</label>
-                    <input id="formOldPrice" type="text" inputmode="decimal" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label>Tag</label>
-                  <input id="formTag" type="text" placeholder="Promo, Importada, Nuevo..." />
-                </div>
-                <div class="form-group">
-                  <label>Colores (separados por coma)</label>
-                  <input id="formColors" type="text" />
-                </div>
-                <div class="form-group">
-                  <label>Tallas (separadas por coma)</label>
-                  <input id="formSizes" type="text" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label>Descripción</label>
-                <textarea id="formDesc" rows="3"></textarea>
-              </div>
-              <div class="form-group">
-                <label>Detalles (separados por coma)</label>
-                <textarea id="formDetails" rows="3"></textarea>
-              </div>
-              <div class="form-check">
-                <label>
-                  <input type="checkbox" id="formPromo" />
-                  Producto en promoción
-                </label>
-              </div>
-              <div class="form-group">
-                <label>Imagen (URL o dejar vacío para placeholder)</label>
-                <input id="formImage" type="text" placeholder="assets/products/canva/p6-1.jpg" />
-              </div>
-              <div class="form-group">
-                <label>Posición de imagen</label>
-                <input id="formImagePos" type="text" value="center 38%" readonly />
-                <small>Se configura automáticamente; no modificar normalmente.</small>
-              </div>
-              <div class="form-actions">
-                <button type="button" class="btn" id="formCancel">Cancelar</button>
-                <button type="submit" class="btn admin-submit" id="formSave">Guardar</button>
-              </div>
-            </form>
-          </div>
+      <section class="notice">
+        <p>
+          <strong>Los cambios se guardan solo en este navegador.</strong> Para publicarlos, descarga
+          <code>products.js</code>, reemplaza el archivo de la carpeta <code>js/</code> y sube el sitio.
+        </p>
+        <div class="row">
+          <button class="btn btn--main" type="button" id="export">Descargar products.js</button>
+          <button class="btn" type="button" id="discard">Descartar borrador</button>
         </div>
       </section>
-    </div>
-    <script src="/js/products.js?v=20261120"></script>
-    <script src="/js/admin.js?v=20261229"></script>
+
+      <div class="tools">
+        <input id="search" type="search" placeholder="Buscar prenda" aria-label="Buscar prenda" />
+        <label class="check"><input id="onlyNoPrice" type="checkbox" /> Solo sin precio</label>
+        <button class="btn btn--main" type="button" id="new">Nueva prenda</button>
+      </div>
+
+      <p class="status" id="status" role="status"></p>
+      <ul class="list" id="list"></ul>
+    </main>
+
+    <dialog id="editor" aria-labelledby="editorTitle">
+      <form id="form" method="dialog">
+        <h2 id="editorTitle">Nueva prenda</h2>
+        <label>Nombre <input name="name" required /></label>
+        <label>Categoría <select name="category" required></select></label>
+        <div class="two">
+          <label>Precio (COP) <input name="price" inputmode="numeric" placeholder="Vacío: por WhatsApp" /></label>
+          <label>Precio anterior <input name="oldPrice" inputmode="numeric" /></label>
+        </div>
+        <label class="check"><input name="promo" type="checkbox" /> En promoción</label>
+        <label>Etiqueta <input name="tag" placeholder="Promo, Importada, Nuevo…" /></label>
+        <label>Tallas, separadas por coma <input name="sizes" placeholder="M, L, XL" /></label>
+        <label>Colores, separados por coma <input name="colors" /></label>
+        <label>Descripción <textarea name="description" rows="3"></textarea></label>
+        <label>Especificaciones, separadas por coma <textarea name="details" rows="2"></textarea></label>
+        <label>Fotos, una ruta por línea <textarea name="images" rows="3" required placeholder="assets/products/canva/p6-1.webp"></textarea></label>
+        <p class="error" id="formError" role="alert"></p>
+        <div class="row">
+          <button class="btn btn--main" type="submit">Guardar</button>
+          <button class="btn" type="button" id="cancel">Cancelar</button>
+          <button class="btn btn--danger" type="button" id="remove">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="../js/products.js?v=20261229b"></script>
+    <script src="../js/admin.js?v=20261229b"></script>
   </body>
 </html>

@@ -13,9 +13,9 @@ window.ZB_PRODUCTS = [
     sizes: ["L"],
     tag: "Promo",
     description:
-      "La camisa que abre el catálogo: querubín rojo a todo color sobre blanco. Importada, con piedrería y ese flow que se nota apenas te la pones.",
+      "La camisa que abre el catálogo: querubines en blanco y negro con letras rojas sobre blanco. Importada, con piedrería y ese flow que se nota apenas te la pones.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p6-1.jpg"],
+    images: ["assets/products/canva/p6-1.webp", "assets/products/canva/p6-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -29,7 +29,7 @@ window.ZB_PRODUCTS = [
     description:
       "Hellstar en blanco con gráfica oscura y detalles chrome. Una de las más pedidas de la vitrina, ideal para combinar con baggy y gorra.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p7-1.jpg"],
+    images: ["assets/products/canva/p7-1.webp", "assets/products/canva/p7-2.webp"],
     imagePos: "center 36%",
   },
   {
@@ -43,7 +43,7 @@ window.ZB_PRODUCTS = [
     description:
       "Kith racing en blanco con franjas azul y negro. Corte cómodo, caída pesada y un estampado que no se agrieta ni pierde color.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado duradero"],
-    images: ["assets/products/canva/p8-1.jpg"],
+    images: ["assets/products/canva/p8-1.webp"],
     imagePos: "center 38%",
   },
   {
@@ -59,7 +59,7 @@ window.ZB_PRODUCTS = [
     description:
       "Supreme logo gigante en rojo sobre blanco. Sencilla, limpia y con la actitud suficiente para cargar todo el outfit.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado duradero"],
-    images: ["assets/products/canva/p8-2.jpg"],
+    images: ["assets/products/canva/p8-2.webp"],
     imagePos: "center 40%",
   },
   {
@@ -75,7 +75,7 @@ window.ZB_PRODUCTS = [
     description:
       "Godspeed con llamas azules y tipografía pesada. La combinación perfecta de blanco y azul para el que quiere brillar sin hablar.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p9-1.jpg"],
+    images: ["assets/products/canva/p9-1.webp", "assets/products/canva/p9-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -89,21 +89,21 @@ window.ZB_PRODUCTS = [
     description:
       "Valley Dreams en negro con gráfica verde. Full contraste, caída oversized y ese detalle que hace que todos pregunten de dónde es.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p10-1.jpg"],
+    images: ["assets/products/canva/p10-1.webp", "assets/products/canva/p10-2.webp"],
     imagePos: "center 38%",
   },
   {
     id: "godspeed-cherub",
-    name: "Camisa Godspeed Cherub",
+    name: "Camisa Godspeed Visor Negra",
     category: "camisas",
     price: null,
-    colors: ["Blanco"],
+    colors: ["Negro"],
     sizes: ["L"],
     tag: "Importada",
     description:
-      "Querubín Godspeed en rojo y azul sobre blanco. Una gráfica grande, bien impresa y con acabado de vitrina.",
+      "Godspeed en negro con gráfica a todo color en rojo y azul, por delante y por detrás. Una gráfica grande, bien impresa y con acabado de vitrina.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p11-1.jpg"],
+    images: ["assets/products/canva/p11-1.webp", "assets/products/canva/p11-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -117,7 +117,7 @@ window.ZB_PRODUCTS = [
     description:
       "Negra, full print y con letras que se leen desde la otra esquina. Para los que prefieren que la camisa hable primero.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p12-1.jpg"],
+    images: ["assets/products/canva/p12-1.webp", "assets/products/canva/p12-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -131,7 +131,7 @@ window.ZB_PRODUCTS = [
     description:
       "Godspeed con arte rojo sobre blanco. Una pieza de esas que suben cualquier look básico sin esfuerzo.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p13-1.jpg"],
+    images: ["assets/products/canva/p13-1.webp", "assets/products/canva/p13-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -145,7 +145,7 @@ window.ZB_PRODUCTS = [
     description:
       "Mixed Emotion en negro con mensaje frontal. Estampado blanco de alto contraste, cuello reforzado y caída relajada.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado duradero"],
-    images: ["assets/products/canva/p14-1.jpg"],
+    images: ["assets/products/canva/p14-1.webp", "assets/products/canva/p14-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -161,7 +161,7 @@ window.ZB_PRODUCTS = [
     description:
       "Chrome Hearts en negro, letras chrome y detalles de cruz. Una de las piezas más buscadas por la combinación de negro y plateado.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p15-1.jpg"],
+    images: ["assets/products/canva/p15-1.webp"],
     imagePos: "center 38%",
   },
   {
@@ -175,7 +175,7 @@ window.ZB_PRODUCTS = [
     description:
       "Balenciaga clásica en negro. Logo frontal limpio, corte amplio y una caída que aguanta el uso diario.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado duradero"],
-    images: ["assets/products/canva/p16-1.jpg"],
+    images: ["assets/products/canva/p16-1.webp", "assets/products/canva/p16-2.webp"],
     imagePos: "center 36%",
   },
   {
@@ -189,23 +189,23 @@ window.ZB_PRODUCTS = [
     description:
       "Godspeed blanco con gráfica azul y acabado chrome. Fresca, veraniega y perfecta para el clima del Quindío.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p17-1.jpg"],
+    images: ["assets/products/canva/p17-1.webp", "assets/products/canva/p17-2.webp"],
     imagePos: "center 38%",
   },
   {
     id: "mixed-emotion-white",
     promo: true,
-    name: "Camisa Mixed Emotion White",
+    name: "Camisa Mixed Emotion Jinete",
     category: "camisas",
     price: null,
     oldPrice: 90000,
-    colors: ["Blanco"],
+    colors: ["Negro"],
     sizes: ["L"],
     tag: "Promo",
     description:
-      "Mixed Emotion blanca con querubín y detalles en negro. Un clásico de la casa que combina con todo.",
+      "Mixed Emotion negra con jinete en blanco y detalles en rosa. Un clásico de la casa que combina con todo.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p18-1.jpg"],
+    images: ["assets/products/canva/p18-1.webp", "assets/products/canva/p18-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -221,7 +221,7 @@ window.ZB_PRODUCTS = [
     description:
       "Blanca con parche naranja Y/OUT. Un detalle distinto para romper la monotonía del outfit.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado duradero"],
-    images: ["assets/products/canva/p22-1.jpg"],
+    images: ["assets/products/canva/p22-1.webp"],
     imagePos: "center 38%",
   },
   {
@@ -235,7 +235,7 @@ window.ZB_PRODUCTS = [
     description:
       "Moschino con imperdible y corazón en 3D. La gráfica más romántica de la vitrina, sobre negro profundo.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado con piedrería"],
-    images: ["assets/products/canva/p23-1.jpg", "assets/products/canva/p23-2.jpg"],
+    images: ["assets/products/canva/p23-1.webp", "assets/products/canva/p23-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -249,7 +249,7 @@ window.ZB_PRODUCTS = [
     description:
       "Undrgld en beige con letras blancas. Minimal, limpia y fácil de combinar con cualquier bottom.",
     details: ["Camisa importada", "Cuello reforzado", "Costura premium", "Estampado duradero"],
-    images: ["assets/products/canva/p24-1.jpg"],
+    images: ["assets/products/canva/p24-1.webp", "assets/products/canva/p24-2.webp"],
     imagePos: "center 38%",
   },
 
@@ -265,7 +265,7 @@ window.ZB_PRODUCTS = [
     description:
       "Polo negro con cuello check Burberry. Elegante sin dejar de ser street, ideal para una salida de noche.",
     details: ["Polo importado", "Cuello contrastado", "Bordado premium", "Corte entallado"],
-    images: ["assets/products/canva/p20-1.jpg"],
+    images: ["assets/products/canva/p20-1.webp", "assets/products/canva/p20-3.webp"],
     imagePos: "center 40%",
   },
   {
@@ -279,7 +279,7 @@ window.ZB_PRODUCTS = [
     description:
       "Polo blanco con etiqueta roja Burberry. Un básico de lujo para los que prefieren verse limpios.",
     details: ["Polo importado", "Cuello reforzado", "Bordado premium", "Corte entallado"],
-    images: ["assets/products/canva/p20-2.jpg"],
+    images: ["assets/products/canva/p20-2.webp"],
     imagePos: "center 40%",
   },
   {
@@ -293,7 +293,7 @@ window.ZB_PRODUCTS = [
     description:
       "Hugo Boss blanco con etiqueta roja. Sencillo, fresco y con ese detalle de marca que cambia todo.",
     details: ["Polo importado", "Cuello reforzado", "Bordado premium", "Corte entallado"],
-    images: ["assets/products/canva/p20-4.jpg"],
+    images: ["assets/products/canva/p20-4.webp"],
     imagePos: "center 40%",
   },
   {
@@ -307,7 +307,7 @@ window.ZB_PRODUCTS = [
     description:
       "Amiri en beige con logo bordado. Tono neutro, caída cómoda y una vibra relajada de verano.",
     details: ["Polo importado", "Cuello reforzado", "Bordado premium", "Corte entallado"],
-    images: ["assets/products/canva/p21-1.jpg"],
+    images: ["assets/products/canva/p21-1.webp", "assets/products/canva/p21-3.webp"],
     imagePos: "center 40%",
   },
   {
@@ -321,7 +321,7 @@ window.ZB_PRODUCTS = [
     description:
       "Hugo Boss beige con logo al pecho. El polo que sirve para la universidad, la cita y la salida del sábado.",
     details: ["Polo importado", "Cuello reforzado", "Bordado premium", "Corte entallado"],
-    images: ["assets/products/canva/p21-2.jpg"],
+    images: ["assets/products/canva/p21-2.webp", "assets/products/canva/p21-4.webp"],
     imagePos: "center 40%",
   },
 
@@ -335,9 +335,9 @@ window.ZB_PRODUCTS = [
     sizes: ["M", "L", "XL"],
     tag: "Importado",
     description:
-      "Buso Valley Dreams crema con print de ciudad. Importado, con piedrería y esa caída pesada que no se motosa.",
+      "Buso Valley Dreams crema con gráfica frontal azul y letras en las mangas. Importado, con piedrería y esa caída pesada que no se motosa.",
     details: ["Buso importado", "Con piedrería", "Costura premium", "Calidad 1.1 · no motoso"],
-    images: ["assets/products/canva/p26-1.jpg"],
+    images: ["assets/products/canva/p26-1.webp"],
     imagePos: "center 38%",
   },
   {
@@ -351,7 +351,7 @@ window.ZB_PRODUCTS = [
     description:
       "Jordan negro con cremallera premium. El buso comodín que aguanta mañana, tarde y noche sin perder forma.",
     details: ["Buso importado", "Cremallera premium", "Costura premium", "Calidad 1.1 · no motoso"],
-    images: ["assets/products/canva/p27-1.jpg"],
+    images: ["assets/products/canva/p27-1.webp", "assets/products/canva/p27-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -365,7 +365,7 @@ window.ZB_PRODUCTS = [
     description:
       "Godspeed crema con gráfica frontal. Un buso de vitrina, de esos que se ven caros sin decir nada.",
     details: ["Buso importado", "Costura premium", "Estampado que no se cae", "Calidad 1.1 · no motoso"],
-    images: ["assets/products/canva/p28-1.jpg"],
+    images: ["assets/products/canva/p28-1.webp", "assets/products/canva/p28-2.webp"],
     imagePos: "center 38%",
   },
   {
@@ -379,7 +379,7 @@ window.ZB_PRODUCTS = [
     description:
       "Valley Dreams con cremallera top quality y arte de ciudad. Abierto o cerrado, siempre queda bien.",
     details: ["Buso importado", "Cremallera top quality", "Costura premium", "Calidad 1.1 · no motoso"],
-    images: ["assets/products/canva/p29-1.jpg"],
+    images: ["assets/products/canva/p29-1.webp"],
     imagePos: "center 38%",
   },
   {
@@ -393,7 +393,7 @@ window.ZB_PRODUCTS = [
     description:
       "Conjunto Nike Tech nacional: buso + sudadera en negro y gris. Cómodo, versátil y con cremallera premium.",
     details: ["Conjunto nacional", "Buso + sudadera", "Cremallera premium", "Cómodo y versátil"],
-    images: ["assets/products/canva/p30-1.jpg"],
+    images: ["assets/products/canva/p30-1.webp"],
     imagePos: "center 38%",
   },
 
@@ -405,60 +405,60 @@ window.ZB_PRODUCTS = [
     category: "gorras",
     price: null,
     oldPrice: 70000,
-    colors: ["Negro / Rojo"],
+    colors: ["Negro"],
     sizes: ["Unitalla"],
     tag: "Promo",
     description:
-      "Corteiz importada, negra con bordado rojo. Visera plana, estructura firme y ese azul de marca que no falla.",
+      "Corteiz importada, negra de pies a cabeza con logo tono sobre tono. Malla atrás y estructura firme.",
     details: ["Importada", "Bordado 3D", "Visera plana", "Unitalla ajustable"],
-    images: ["assets/products/canva/p32-1.jpg"],
+    images: ["assets/products/canva/p32-8.webp", "assets/products/canva/p32-1.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-ny-rosa",
-    name: "Gorra NY Rosa",
+    name: "Gorra Corteiz Rosa",
     category: "gorras",
     price: null,
     colors: ["Rosa"],
     sizes: ["Unitalla"],
     tag: "Importada",
     description:
-      "NY rosa con bordado blanco. La gorra que le mete color y actitud a cualquier outfit.",
+      "Corteiz rosa con bordado tono sobre tono. La gorra que le mete color y actitud a cualquier outfit.",
     details: ["Importada", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p32-2.jpg"],
+    images: ["assets/products/canva/p32-7.webp", "assets/products/canva/p32-2.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-syna-verde",
-    name: "Gorra Syna Verde",
+    name: "Gorra Syna Aguamarina",
     category: "gorras",
     price: null,
-    colors: ["Verde"],
+    colors: ["Negro / Aguamarina"],
     sizes: ["Unitalla"],
     tag: "Importada",
     description:
-      "Syna verde con logo bordado. Una de las importadas más llamativas de la colección.",
+      "Syna negra con logo aguamarina al frente y bordado bajo la visera. Una de las importadas más llamativas de la colección.",
     details: ["Importada", "Bordado 3D", "Visera plana", "Unitalla ajustable"],
-    images: ["assets/products/canva/p32-3.jpg"],
+    images: ["assets/products/canva/p32-3.webp", "assets/products/canva/p32-9.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-ny-negra",
-    name: "Gorra NY Negra",
+    name: "Gorra Corteiz Script Negra",
     category: "gorras",
     price: null,
     colors: ["Negro"],
     sizes: ["Unitalla"],
     tag: "Importada",
     description:
-      "NY negra, bordado blanco y sticker de autenticidad. El clásico que combina con absolutamente todo.",
+      "Corteiz negra con letras bordadas tono sobre tono. El clásico que combina con absolutamente todo.",
     details: ["Importada", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p32-6.jpg"],
+    images: ["assets/products/canva/p32-6.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-ny-gris",
-    name: "Gorra NY Gris",
+    name: "Gorra Fox Gris",
     category: "gorras",
     price: null,
     oldPrice: 50000,
@@ -466,14 +466,14 @@ window.ZB_PRODUCTS = [
     sizes: ["Unitalla"],
     tag: "Multimarca",
     description:
-      "NY gris con visera oscura. Sobria, pesada y perfecta para los looks monocromáticos.",
+      "Fox gris con visera oscura. Sobria, pesada y perfecta para los looks monocromáticos.",
     details: ["Multimarca", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p32-9.jpg"],
+    images: ["assets/products/canva/p34-2.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-ny-blanca",
-    name: "Gorra NY Blanca",
+    name: "Gorra Jordan Blanca",
     category: "gorras",
     price: null,
     oldPrice: 50000,
@@ -481,38 +481,38 @@ window.ZB_PRODUCTS = [
     sizes: ["Unitalla"],
     tag: "Multimarca",
     description:
-      "NY blanca con detalles azules. Fresca para el día y fácil de combinar con camisa blanca.",
+      "Jordan blanca con detalles azules. Fresca para el día y fácil de combinar con camisa blanca.",
     details: ["Multimarca", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p33-2.jpg"],
+    images: ["assets/products/canva/p33-2.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-corteiz-roja",
-    name: "Gorra Corteiz Roja",
+    name: "Gorra Godspeed Negra",
     category: "gorras",
     price: null,
     colors: ["Negro / Rojo"],
     sizes: ["Unitalla"],
     tag: "Importada",
     description:
-      "Corteiz negra con logo rojo. Visera plana y estructura alta para el look street de verdad.",
+      "Godspeed negra con letras en rojo y blanco. Malla atrás y estructura alta para el look street de verdad.",
     details: ["Importada", "Bordado 3D", "Visera plana", "Unitalla ajustable"],
-    images: ["assets/products/canva/p33-3.jpg"],
+    images: ["assets/products/canva/p33-3.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-azul",
-    name: "Gorra Azul",
+    name: "Gorra Jordan Azul",
     category: "gorras",
     price: null,
     oldPrice: 50000,
-    colors: ["Azul"],
+    colors: ["Azul / Negro"],
     sizes: ["Unitalla"],
     tag: "Multimarca",
     description:
-      "Gorra azul con logo blanco. Un toque de color distinto para salir de la rutina del negro.",
+      "Jordan azul y negra con detalles blancos. Un toque de color distinto para salir de la rutina del negro.",
     details: ["Multimarca", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p33-5.jpg"],
+    images: ["assets/products/canva/p33-5.webp"],
     imagePos: "center 45%",
   },
   {
@@ -528,22 +528,22 @@ window.ZB_PRODUCTS = [
     description:
       "Oakland A's crema con visera verde. Importada, bordado 3D y ese aire retro que está pegando duro.",
     details: ["Importada", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p34-1.jpg"],
+    images: ["assets/products/canva/p34-1.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gorra-roja",
-    name: "Gorra Roja",
+    name: "Gorra Bulls Roja",
     category: "gorras",
     price: null,
     oldPrice: 50000,
-    colors: ["Rojo"],
+    colors: ["Rojo / Negro"],
     sizes: ["Unitalla"],
     tag: "Multimarca",
     description:
-      "Gorra roja con logo blanco. Para el que quiere que la cabeza también hable.",
+      "Bulls roja con visera negra. Para el que quiere que la cabeza también hable.",
     details: ["Multimarca", "Bordado 3D", "Visera curva", "Unitalla ajustable"],
-    images: ["assets/products/canva/p34-4.jpg"],
+    images: ["assets/products/canva/p34-4.webp"],
     imagePos: "center 45%",
   },
 
@@ -561,7 +561,7 @@ window.ZB_PRODUCTS = [
     description:
       "Chrome Hearts edición limitada en plateado. Marco grueso, protección UV y un brillo que se ve de lejos.",
     details: ["Edición limitada", "Protección UV", "Marco grueso", "Importadas"],
-    images: ["assets/products/canva/p36-1.jpg", "assets/products/canva/p36-2.jpg"],
+    images: ["assets/products/canva/p36-1.webp", "assets/products/canva/p36-2.webp"],
     imagePos: "center 45%",
   },
   {
@@ -575,7 +575,7 @@ window.ZB_PRODUCTS = [
     description:
       "Chrome Hearts negras con detalle plateado. Elegantes, oscuras y con la vibra de lujo que buscas.",
     details: ["Edición limitada", "Protección UV", "Marco grueso", "Importadas"],
-    images: ["assets/products/canva/p36-2.jpg", "assets/products/canva/p36-1.jpg"],
+    images: ["assets/products/canva/p36-2.webp", "assets/products/canva/p36-1.webp"],
     imagePos: "center 45%",
   },
   {
@@ -588,9 +588,9 @@ window.ZB_PRODUCTS = [
     sizes: ["Única"],
     tag: "Deportivas",
     description:
-      "Gafas deportivas plateadas con lente oscura. Ligeras, cómodas y con protección contra luz solar.",
+      "Gafas deportivas plateadas con lente clara. Ligeras, cómodas y con protección contra luz solar.",
     details: ["Gafas nacionales", "Protección solar", "Marco resistente", "Deportivas"],
-    images: ["assets/products/canva/p37-1.jpg"],
+    images: ["assets/products/canva/p37-1.webp"],
     imagePos: "center 45%",
   },
   {
@@ -605,7 +605,7 @@ window.ZB_PRODUCTS = [
     description:
       "Sport negras con detalle amarillo y lente espejo. Diseño agresivo para los que no pasan desapercibidos.",
     details: ["Gafas nacionales", "Protección solar", "Marco resistente", "Deportivas"],
-    images: ["assets/products/canva/p38-1.jpg"],
+    images: ["assets/products/canva/p38-1.webp"],
     imagePos: "center 45%",
   },
   {
@@ -620,22 +620,22 @@ window.ZB_PRODUCTS = [
     description:
       "Lente azul espejo sobre marco negro. La favorita para un look futurista sin gastar de más.",
     details: ["Gafas nacionales", "Protección solar", "Marco resistente", "Deportivas"],
-    images: ["assets/products/canva/p39-1.jpg"],
+    images: ["assets/products/canva/p39-1.webp"],
     imagePos: "center 45%",
   },
   {
     id: "gafas-sport-amarillas",
-    name: "Gafas Sport Amarillas",
+    name: "Gafas Sport Blancas",
     category: "gafas",
     price: null,
     oldPrice: 50000,
-    colors: ["Amarillo / Naranja"],
+    colors: ["Blanco / Naranja"],
     sizes: ["Única"],
     tag: "Deportivas",
     description:
-      "Amarillo y naranja con lente espejo. Puro color para el que quiere romper el outfit.",
+      "Marco blanco con lente espejo amarillo y naranja. Puro color para el que quiere romper el outfit.",
     details: ["Gafas nacionales", "Protección solar", "Marco resistente", "Deportivas"],
-    images: ["assets/products/canva/p40-1.jpg"],
+    images: ["assets/products/canva/p40-1.webp"],
     imagePos: "center 45%",
   },
 
@@ -653,17 +653,12 @@ window.ZB_PRODUCTS = [
     description:
       "Boxer Supreme clásico con waistband bordado. Algodón elastano, fresco y con el branding que se nota.",
     details: ["Algodón elastano", "Waistband bordado", "Importado", "4 colores"],
-    images: [
-      "assets/products/canva/p42-2.jpg",
-      "assets/products/canva/p42-1.jpg",
-      "assets/products/canva/p42-3.jpg",
-      "assets/products/canva/p42-4.jpg",
-    ],
+    images: ["assets/products/canva/p42-1.webp", "assets/products/canva/p42-2.webp", "assets/products/canva/p42-3.webp", "assets/products/canva/p42-4.webp"],
     colorImages: {
-      "Negro": "assets/products/canva/p42-1.jpg",
-      "Negro / Rojo": "assets/products/canva/p42-2.jpg",
-      "Rojo": "assets/products/canva/p42-3.jpg",
-      "Blanco": "assets/products/canva/p42-4.jpg",
+      "Negro": "assets/products/canva/p42-1.webp",
+      "Negro / Rojo": "assets/products/canva/p42-2.webp",
+      "Rojo": "assets/products/canva/p42-3.webp",
+      "Blanco": "assets/products/canva/p42-4.webp",
     },
     imagePos: "center 50%",
   },
@@ -680,14 +675,14 @@ window.ZB_PRODUCTS = [
       "Edición exclusiva en verdes y azules. Misma calidad del clásico, con colores que casi no se ven.",
     details: ["Algodón elastano", "Waistband bordado", "Importado", "Edición exclusiva"],
     images: [
-      "assets/products/canva/p43-1.jpg",
-      "assets/products/canva/p43-2.jpg",
-      "assets/products/canva/p43-3.jpg",
+      "assets/products/canva/p43-1.webp",
+      "assets/products/canva/p43-2.webp",
+      "assets/products/canva/p43-3.webp",
     ],
     colorImages: {
-      "Verde": "assets/products/canva/p43-1.jpg",
-      "Azul oscuro": "assets/products/canva/p43-2.jpg",
-      "Azul claro": "assets/products/canva/p43-3.jpg",
+      "Verde": "assets/products/canva/p43-1.webp",
+      "Azul oscuro": "assets/products/canva/p43-2.webp",
+      "Azul claro": "assets/products/canva/p43-3.webp",
     },
     imagePos: "center 50%",
   },
@@ -706,7 +701,7 @@ window.ZB_PRODUCTS = [
     description:
       "Coach negro en cuero sintético. Cremalleras full calidad, varios compartimentos y un acabado que parece de vitrina.",
     details: ["Cuero sintético", "Cremalleras full calidad", "Múltiples compartimentos", "Importado"],
-    images: ["assets/products/canva/p45-1.jpg"],
+    images: ["assets/products/canva/p45-1.webp"],
     imagePos: "center 45%",
   },
   {
@@ -721,7 +716,7 @@ window.ZB_PRODUCTS = [
     description:
       "Sprayground azul con arte graffiti y cadena dorada. Material reforzado 1.1 y contramarcado por dentro.",
     details: ["Material reforzado", "Cremalleras full", "Contramarcado", "Importado"],
-    images: ["assets/products/canva/p46-1.jpg"],
+    images: ["assets/products/canva/p46-1.webp"],
     imagePos: "center 45%",
   },
   {
@@ -736,7 +731,7 @@ window.ZB_PRODUCTS = [
     description:
       "Sprayground rosa con print full color. El bolso que combina con la línea Zona Rosa y con todo lo que se te ocurra.",
     details: ["Material reforzado", "Cremalleras full", "Contramarcado", "Importado"],
-    images: ["assets/products/canva/p46-2.jpg"],
+    images: ["assets/products/canva/p46-2.webp"],
     imagePos: "center 45%",
   },
 ];

@@ -1,17 +1,25 @@
 (() => {
   const cfg = window.ZB_CONFIG;
-  const products = window.ZB_PRODUCTS;
 
-  /* El panel de /admin puede sobrescribir el catalogo desde localStorage */
-  const getProducts = () => {
+  /* El panel /admin guarda un borrador solo en este navegador (vista previa) */
+  const DRAFT_KEY = "zb_admin_draft";
+  const readDraft = () => {
     try {
-      const raw = localStorage.getItem("zb_admin_products");
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return window.ZB_PRODUCTS;
+      const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+      return Array.isArray(draft) ? draft : null;
+    } catch {
+      return null;
+    }
   };
+  const draftProducts = readDraft();
+  const products = draftProducts || window.ZB_PRODUCTS;
+  const getProducts = () => products;
+
+  const esc = (v) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const QUOTE = "Precio por WhatsApp";
-  let activeFilter = "camisas";
+  let activeFilter = "all";
+  let searchTerm = "";
   let selectedProduct = null;
   let selectedSize = null;
   let selectedColor = null;
@@ -19,11 +27,7 @@
   let galleryIndex = 0;
   let lastFocused = null;
 
-  const PAGE_SIZE = 9;
-  let catalogExpanded = false;
-  let promosExpanded = false;
-  let catalogRendered = 0;
-  let promosRendered = 0;
+  const PAGE_SIZE = 12;
 
   const catalogEl = document.getElementById("catalog");
   const catalogMoreEl = document.getElementById("catalogMore");
@@ -43,6 +47,14 @@
     }).format(n);
 
   const priceLabel = (p) => (p.price == null ? QUOTE : money(p.price));
+
+  /* Con precio: el anterior va tachado. Promo sin precio: se muestra como referencia. */
+  const oldPriceLabel = (p) => {
+    if (!p.oldPrice) return "";
+    if (p.price != null) return p.oldPrice > p.price ? money(p.oldPrice) : "";
+    return p.promo ? `Antes ${money(p.oldPrice)}` : "";
+  };
+  const oldPriceClass = (p) => `product__old${p.price == null ? " is-reference" : ""}`;
 
   const waLink = (text) => {
     const msg = encodeURIComponent(text);
@@ -69,32 +81,56 @@
 
   const imagesOf = (p) => (p.images && p.images.length ? p.images : [p.image]);
 
+  const normalize = (v) =>
+    String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  /* Palabras que usa la gente y que no aparecen en el nombre del producto */
+  const SYNONYMS = {
+    camisas: "camiseta remera tshirt",
+    polos: "camiseta",
+    buzos: "buso hoodie saco chaqueta sudadera conjunto",
+    gorras: "cachucha cap",
+    gafas: "lentes",
+    boxers: "ropa interior calzoncillo",
+    bolsos: "morral maleta mochila",
+  };
+
+  const searchText = (p) =>
+    normalize(
+      [p.name, p.category, SYNONYMS[p.category], p.tag, ...(p.colors || [])].join(" ")
+    );
+
   function filteredProducts() {
-    const list = getProducts();
-    if (activeFilter === "all") return list;
-    if (activeFilter === "promo") return list.filter((p) => p.promo);
-    return list.filter((p) => p.category === activeFilter);
+    const words = normalize(searchTerm).split(/\s+/).filter(Boolean);
+    return getProducts().filter(
+      (p) =>
+        (activeFilter === "all" || p.category === activeFilter) &&
+        words.every((w) => searchText(p).includes(w))
+    );
   }
+
+  /* Las fotos del catálogo tienen una versión liviana de 320px */
+  const srcsetOf = (src) =>
+    /\/canva\/[^/]+\.webp$/.test(src)
+      ? `srcset="${esc(src.replace(/\.webp$/, "-320.webp"))} 320w, ${esc(src)} 450w" sizes="(min-width: 1100px) 250px, (min-width: 560px) 32vw, 46vw"`
+      : "";
 
   function buildProductCard(p, i) {
     /* Solo se muestra la etiqueta cuando es de promoción; las demás (Importada, Nuevo, etc.) se ocultan */
     const isPromoTag = p.tag && /hot|liquidación|promo|50%/i.test(p.tag);
     const tagClass = isPromoTag ? "product__tag--hot" : "";
-    const tag = isPromoTag ? `<span class="product__tag ${tagClass}">${p.tag}</span>` : "";
-    const old =
-      p.oldPrice && p.price != null
-        ? `<span class="product__old">${money(p.oldPrice)}</span>`
-        : "";
+    const tag = isPromoTag ? `<span class="product__tag ${tagClass}">${esc(p.tag)}</span>` : "";
+    const old = oldPriceLabel(p) ? `<span class="${oldPriceClass(p)}">${oldPriceLabel(p)}</span>` : "";
     const img = imagesOf(p)[0];
     const priceClass = p.price == null ? "product__price is-quote" : "product__price";
     return `
-    <button type="button" class="product" data-open="${p.id}" style="animation-delay:${i * 35}ms">
+    <button type="button" class="product" data-open="${esc(p.id)}" style="animation-delay:${i * 35}ms">
       <div class="product__media">
         ${tag}
-        <img src="${img}" alt="${p.name}" width="450" height="800" loading="lazy" decoding="async" style="object-position:${p.imagePos || "center"}" />
+        <img src="${esc(img)}" ${srcsetOf(img)} alt="${esc(p.name)}" width="450" height="800" loading="lazy" decoding="async" style="object-position:${esc(p.imagePos || "center")}" />
       </div>
       <div class="product__body">
-        <h3 class="product__name">${p.name}</h3>
+        <h3 class="product__name">${esc(p.name)}</h3>
         <div class="product__prices">
           <span class="${priceClass}">${priceLabel(p)}</span>
           ${old}
@@ -143,6 +179,7 @@
       const img = e.target;
       if (!img || img.tagName !== "IMG" || img.dataset.fallbackApplied) return;
       img.dataset.fallbackApplied = "1";
+      img.removeAttribute("srcset");
       img.src = FALLBACK_IMG;
     },
     true
@@ -155,98 +192,67 @@
     bindTilt(container);
   }
 
-  function appendCards(container, items, offset) {
-    if (!items.length) return;
-    const frag = document.createElement("div");
-    frag.innerHTML = items.map((p, i) => buildProductCard(p, offset + i)).join("");
-    bindCards(frag);
-    while (frag.firstChild) container.appendChild(frag.firstChild);
+  /* Cuadrícula con "Ver más": agrega PAGE_SIZE prendas cada vez */
+  function createGrid({ grid, more, status, getList, noun, emptyText }) {
+    let shown = 0;
+
+    function update(total) {
+      if (status) status.textContent = total ? `Mostrando ${shown} de ${total} ${noun}` : "Sin resultados";
+      const left = total - shown;
+      more.hidden = left <= 0;
+      more.innerHTML =
+        left > 0
+          ? `<button type="button" class="btn btn--ghost catalog__more-btn">Ver más <span class="catalog__more-count">+${left}</span></button>`
+          : "";
+    }
+
+    function append() {
+      const list = getList();
+      const next = list.slice(shown, shown + PAGE_SIZE);
+      const frag = document.createElement("div");
+      frag.innerHTML = next.map(buildProductCard).join("");
+      bindCards(frag);
+      const first = frag.firstElementChild;
+      while (frag.firstChild) grid.appendChild(frag.firstChild);
+      shown += next.length;
+      update(list.length);
+      return first;
+    }
+
+    function reset() {
+      shown = 0;
+      grid.innerHTML = "";
+      if (getList().length) append();
+      else {
+        grid.innerHTML = `<p class="empty">${emptyText}</p>`;
+        update(0);
+      }
+    }
+
+    more.addEventListener("click", (e) => {
+      if (e.target.closest("button")) append()?.focus({ preventScroll: true });
+    });
+
+    return { reset };
   }
 
-  function updateMore(el, total, key, expanded) {
-    if (!el) return;
-    if (total <= PAGE_SIZE) {
-      el.hidden = true;
-      el.innerHTML = "";
-      return;
-    }
-    el.hidden = false;
-    const hiddenCount = total - PAGE_SIZE;
-    el.innerHTML = `
-      <button type="button" class="btn btn--ghost catalog__more-btn" data-toggle="${key}">
-        ${expanded ? "Ver menos" : "Ver más"}
-        <span class="catalog__more-count">${expanded ? "−" : "+"}${hiddenCount}</span>
-      </button>`;
-  }
+  const catalogGrid = createGrid({
+    grid: catalogEl,
+    more: catalogMoreEl,
+    status: document.getElementById("catalogStatus"),
+    getList: filteredProducts,
+    noun: "prendas",
+    emptyText: "No encontramos prendas con esa búsqueda. Pregúntanos por WhatsApp.",
+  });
 
-  function announce(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  }
-
-  function renderCatalog(reset = false) {
-    if (reset) {
-      catalogExpanded = false;
-      catalogRendered = 0;
-      catalogEl.innerHTML = "";
-    }
-    const list = filteredProducts();
-    if (!list.length) {
-      catalogEl.innerHTML = `<p class="empty">No hay prendas en esta categoría por ahora. Pregúntanos por WhatsApp.</p>`;
-      updateMore(catalogMoreEl, 0, "catalog", false);
-      announce("catalogStatus", "Sin prendas en esta categoría.");
-      return;
-    }
-    const target = catalogExpanded ? list.length : Math.min(PAGE_SIZE, list.length);
-    if (catalogRendered < target) {
-      appendCards(catalogEl, list.slice(catalogRendered, target), catalogRendered);
-      catalogRendered = target;
-    }
-    updateMore(catalogMoreEl, list.length, "catalog", catalogExpanded);
-    announce("catalogStatus", `Mostrando ${catalogRendered} de ${list.length} prendas.`);
-  }
-
-  function renderPromos(reset = false) {
-    if (!promosCatalogEl) return;
-    if (reset) {
-      promosExpanded = false;
-      promosRendered = 0;
-      promosCatalogEl.innerHTML = "";
-    }
-    const list = getProducts().filter((p) => p.promo);
-    if (!list.length) {
-      promosCatalogEl.innerHTML = `<p class="empty">No hay promos activas en este momento. ¡Volvemos pronto!</p>`;
-      updateMore(promosMoreEl, 0, "promos", false);
-      announce("promosStatus", "Sin promos activas.");
-      return;
-    }
-    const target = promosExpanded ? list.length : Math.min(PAGE_SIZE, list.length);
-    if (promosRendered < target) {
-      appendCards(promosCatalogEl, list.slice(promosRendered, target), promosRendered);
-      promosRendered = target;
-    }
-    updateMore(promosMoreEl, list.length, "promos", promosExpanded);
-    announce("promosStatus", `Mostrando ${promosRendered} de ${list.length} promos.`);
-  }
-
-  function collapseCatalog() {
-    Array.from(catalogEl.children).slice(PAGE_SIZE).forEach((node) => node.remove());
-    catalogRendered = Math.min(PAGE_SIZE, catalogRendered);
-    catalogExpanded = false;
-    updateMore(catalogMoreEl, filteredProducts().length, "catalog", false);
-    const top = catalogEl.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top, behavior: "smooth" });
-  }
-
-  function collapsePromos() {
-    const list = getProducts().filter((p) => p.promo);
-    Array.from(promosCatalogEl.children).slice(PAGE_SIZE).forEach((node) => node.remove());
-    promosRendered = Math.min(PAGE_SIZE, promosRendered);
-    promosExpanded = false;
-    updateMore(promosMoreEl, list.length, "promos", false);
-    const top = promosCatalogEl.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top, behavior: "smooth" });
-  }
+  const promosGrid = createGrid({
+    grid: promosCatalogEl,
+    more: promosMoreEl,
+    status: document.getElementById("promosStatus"),
+    getList: () => getProducts().filter((p) => p.promo),
+    noun: "promos",
+    emptyText: "No hay promos activas en este momento. ¡Volvemos pronto!",
+  });
 
   function paintThumbs(src) {
     document.querySelectorAll("#modalThumbs .modal__thumb").forEach((t) => {
@@ -277,6 +283,7 @@
     galleryIndex = idx;
     img.src = src;
     img.style.objectPosition = selectedProduct?.imagePos || "center";
+    delete img.dataset.fallbackApplied;
     /* Crossfade suave al cambiar de toma */
     img.style.opacity = "0";
     img.addEventListener("load", () => (img.style.opacity = "1"), { once: true });
@@ -294,8 +301,8 @@
       thumbsEl.innerHTML = galleryImages
         .map(
           (src, i) =>
-            `<button type="button" class="modal__thumb${i === 0 ? " is-active" : ""}" data-src="${src}" aria-label="Ver foto ${i + 1}">
-               <img src="${src}" alt="" width="58" height="58" loading="lazy" />
+            `<button type="button" class="modal__thumb${i === 0 ? " is-active" : ""}" data-src="${esc(src)}" aria-label="Ver foto ${i + 1}">
+               <img src="${esc(src)}" alt="" width="58" height="58" loading="lazy" />
              </button>`
         )
         .join("");
@@ -305,7 +312,16 @@
     }
   }
 
-  function openModal(id) {
+  const productUrl = (id) => {
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("prenda", id);
+    return url.href;
+  };
+
+  /* pushUrl: agrega la ficha al historial para que "atrás" la cierre */
+  function openModal(id, pushUrl = true) {
     const product = getProducts().find((p) => p.id === id);
     if (!product) return;
     lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -328,12 +344,9 @@
     priceEl.classList.toggle("is-quote", product.price == null);
 
     const oldEl = document.getElementById("modalOld");
-    if (product.oldPrice && product.price != null) {
-      oldEl.textContent = money(product.oldPrice);
-      oldEl.hidden = false;
-    } else {
-      oldEl.hidden = true;
-    }
+    oldEl.textContent = oldPriceLabel(product);
+    oldEl.hidden = !oldEl.textContent;
+    oldEl.classList.toggle("is-reference", product.price == null);
 
     const tagEl = document.getElementById("modalTag");
     tagEl.textContent = product.tag || product.category;
@@ -342,19 +355,19 @@
     document.getElementById("modalSizes").innerHTML = (product.sizes || [])
       .map(
         (s) =>
-          `<button type="button" class="option${s === selectedSize ? " is-selected" : ""}" data-size="${s}">${s}</button>`
+          `<button type="button" class="option${s === selectedSize ? " is-selected" : ""}" data-size="${esc(s)}" aria-pressed="${s === selectedSize}">${esc(s)}</button>`
       )
       .join("");
 
     document.getElementById("modalColors").innerHTML = (product.colors || [])
       .map(
         (c) =>
-          `<button type="button" class="option${c === selectedColor ? " is-selected" : ""}" data-color="${c}">${c}</button>`
+          `<button type="button" class="option${c === selectedColor ? " is-selected" : ""}" data-color="${esc(c)}" aria-pressed="${c === selectedColor}">${esc(c)}</button>`
       )
       .join("");
 
     document.getElementById("modalDetails").innerHTML = (product.details || [])
-      .map((d) => `<li>${d}</li>`)
+      .map((d) => `<li>${esc(d)}</li>`)
       .join("");
 
     updateModalWa();
@@ -362,8 +375,9 @@
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "contain";
-    modal.querySelector(".modal__sheet").scrollTop = 0;
+    document.getElementById("modalScroll").scrollTop = 0;
     modal.querySelector(".modal__sheet").focus({ preventScroll: true });
+    if (pushUrl) history.pushState({ zbModal: true }, "", productUrl(product.id));
   }
 
   function updateModalWa() {
@@ -380,6 +394,7 @@
         : `• Precio: ${money(selectedProduct.price)}`
     );
     lines.push("¿Está disponible?");
+    if (location.protocol === "https:") lines.push(productUrl(selectedProduct.id));
     const href = waLink(lines.join("\n"));
     document.getElementById("modalWa").href = href;
   }
@@ -397,6 +412,29 @@
       lastFocused.focus({ preventScroll: true });
     }
     lastFocused = null;
+    if (wasOpen && history.state?.zbModal) history.back();
+  }
+
+  /* Atrás / adelante del navegador */
+  window.addEventListener("popstate", () => {
+    const id = new URLSearchParams(location.search).get("prenda");
+    const isOpen = modal.classList.contains("is-open");
+    if (id && !isOpen) openModal(id, false);
+    if (!id && isOpen) closeModal();
+  });
+
+  async function shareProduct() {
+    if (!selectedProduct) return;
+    const url = productUrl(selectedProduct.id);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${selectedProduct.name} · Zona Blue`, url });
+      } catch {
+        /* El usuario canceló */
+      }
+      return;
+    }
+    copyText(url);
   }
 
   function showToast(msg) {
@@ -416,41 +454,38 @@
   }
 
   /* Events */
-  filtersEl?.addEventListener("click", (e) => {
+  const searchEl = document.getElementById("catalogSearch");
+
+  function setFilter(name) {
+    activeFilter = name;
+    filtersEl.querySelectorAll(".filter-chip").forEach((chip) => {
+      const on = chip.dataset.filter === name;
+      chip.classList.toggle("is-active", on);
+      chip.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  filtersEl.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-filter]");
     if (!btn) return;
-    activeFilter = btn.dataset.filter;
-    filtersEl.querySelectorAll(".filter-chip").forEach((chip) => {
-      const on = chip === btn;
-      chip.classList.toggle("is-active", on);
-      chip.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    renderCatalog(true);
-    if (btn.dataset.filter !== "all") {
-      const top = catalogEl.getBoundingClientRect().top + window.scrollY - 80;
-      if (catalogEl.getBoundingClientRect().top < 0) window.scrollTo({ top, behavior: "smooth" });
-    }
+    searchTerm = "";
+    searchEl.value = "";
+    setFilter(btn.dataset.filter);
+    catalogGrid.reset();
   });
 
-  catalogMoreEl?.addEventListener("click", (e) => {
-    if (!e.target.closest("[data-toggle]")) return;
-    if (catalogExpanded) {
-      collapseCatalog();
-      return;
-    }
-    catalogExpanded = true;
-    renderCatalog();
+  /* La búsqueda recorre todo el catálogo, no solo la categoría activa */
+  searchEl.addEventListener("input", () => {
+    searchTerm = searchEl.value;
+    setFilter("all");
+    catalogGrid.reset();
   });
 
-  promosMoreEl?.addEventListener("click", (e) => {
-    if (!e.target.closest("[data-toggle]")) return;
-    if (promosExpanded) {
-      collapsePromos();
-      return;
-    }
-    promosExpanded = true;
-    renderPromos();
+  searchEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") searchEl.blur();
   });
+
+  document.getElementById("modalShare").addEventListener("click", shareProduct);
 
   modal.addEventListener("click", (e) => {
     if (e.target.closest("[data-close-modal]")) closeModal();
@@ -471,18 +506,20 @@
     const sizeBtn = e.target.closest("[data-size]");
     if (sizeBtn) {
       selectedSize = sizeBtn.dataset.size;
-      modal.querySelectorAll("[data-size]").forEach((b) =>
-        b.classList.toggle("is-selected", b === sizeBtn)
-      );
+      modal.querySelectorAll("[data-size]").forEach((b) => {
+        b.classList.toggle("is-selected", b === sizeBtn);
+        b.setAttribute("aria-pressed", String(b === sizeBtn));
+      });
       updateModalWa();
     }
 
     const colorBtn = e.target.closest("[data-color]");
     if (colorBtn) {
       selectedColor = colorBtn.dataset.color;
-      modal.querySelectorAll("[data-color]").forEach((b) =>
-        b.classList.toggle("is-selected", b === colorBtn)
-      );
+      modal.querySelectorAll("[data-color]").forEach((b) => {
+        b.classList.toggle("is-selected", b === colorBtn);
+        b.setAttribute("aria-pressed", String(b === colorBtn));
+      });
       const linked = selectedProduct?.colorImages?.[selectedColor];
       if (linked) setModalImage(linked);
       updateModalWa();
@@ -551,36 +588,6 @@
     });
   });
 
-  /* Count-up stats */
-  const countEls = Array.from(document.querySelectorAll(".stats__value[data-count]"));
-  if (countEls.length) {
-    const countIO = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = parseInt(el.getAttribute("data-count") || "0", 10);
-          const dur = 1600;
-          const start = performance.now();
-          const tick = (now) => {
-            const p = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = String(Math.round(target * eased));
-            if (p < 1) {
-              requestAnimationFrame(tick);
-            } else {
-              el.textContent = String(target);
-            }
-          };
-          requestAnimationFrame(tick);
-          countIO.unobserve(el);
-        });
-      },
-      { threshold: 0.4 }
-    );
-    countEls.forEach((el) => countIO.observe(el));
-  }
-
   /* Reveal on scroll */
   const io = new IntersectionObserver(
     (entries) => {
@@ -610,7 +617,48 @@
     btn.addEventListener("click", () => copyText(btn.dataset.copy));
   });
 
+  /* WhatsApp flotante: en móvil se aparta al bajar y donde taparía otros botones */
+  const fab = document.getElementById("fabWa");
+  const covered = new Set();
+  let lastY = window.scrollY;
+  let goingDown = false;
+  const paintFab = () => fab.classList.toggle("is-away", goingDown || covered.size > 0);
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      goingDown = y > lastY && y > 200;
+      lastY = y;
+      paintFab();
+    },
+    { passive: true }
+  );
+  const fabIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => (en.isIntersecting ? covered.add(en.target) : covered.delete(en.target)));
+      paintFab();
+    },
+    { rootMargin: "-60% 0px 0px 0px" }
+  );
+  ["pagos", "contacto"].forEach((id) => fabIO.observe(document.getElementById(id)));
+
+  if (draftProducts) {
+    const bar = document.createElement("a");
+    bar.className = "draft-bar";
+    bar.href = "admin/";
+    bar.textContent = "Vista previa: ves un borrador que solo está en este navegador. Volver al panel";
+    document.body.prepend(bar);
+  }
+
   setWaHrefs();
-  renderCatalog(true);
-  renderPromos(true);
+  catalogGrid.reset();
+  promosGrid.reset();
+
+  /* Enlace directo a una prenda: ?prenda=id */
+  const linkedId = new URLSearchParams(location.search).get("prenda");
+  if (linkedId) {
+    if (!history.state?.zbModal) history.replaceState(null, "", location.pathname + location.hash);
+    openModal(linkedId, !history.state?.zbModal);
+  }
 })();
